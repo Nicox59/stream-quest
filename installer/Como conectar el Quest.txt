@@ -1,0 +1,35 @@
+Stream Quest para Windows
+
+1. Instala Stream Quest en Windows 10 22H2 o Windows 11, en un PC x64.
+2. Habilita el modo desarrollador y la depuración USB en el Meta Quest.
+3. Conecta el visor con un cable USB de datos. Ponte el visor y autoriza
+   la depuración USB para ese PC.
+4. En el menú Inicio de Windows, abre Quest Web Cast y pulsa «Mostrar por USB».
+   El lanzador instalará o actualizará la app en el visor cuando haga falta.
+5. En el Quest, pulsa «Iniciar vista web por USB» y confirma compartir
+   la pantalla completa. Para compartir el sonido, concede el permiso de audio.
+   El panel se abre en el navegador predeterminado. El audio se reproduce
+   por la salida predeterminada de Windows.
+
+Si Windows no detecta el visor, revisa el cable y la autorización USB.
+Instala el controlador oficial Oculus ADB Drivers si hace falta:
+https://developers.meta.com/vr/downloads/package/oculus-adb-drivers/
+
+Guía de Meta para habilitar el modo desarrollador y configurar el USB:
+https://developers.meta.com/vr/documentation/native/android/mobile-device-setup/
+
+El menú Inicio también incluye accesos para actualizar el APK del Quest,
+activar el conector al iniciar sesión y abrir el visor directo anterior.
+
+Componentes incluidos
+scrcpy 3.3.4 y sus dependencias para Windows:
+https://github.com/Genymobile/scrcpy/releases/tag/v3.3.4
+Código y configuración de compilación de las dependencias incluidas:
+https://github.com/Genymobile/scrcpy/tree/v3.3.4/app/deps
+FFmpeg 7.1.1: https://ffmpeg.org/releases/ffmpeg-7.1.1.tar.xz
+SDL 2.32.8: https://github.com/libsdl-org/SDL/tree/release-2.32.8
+libusb 1.0.29: https://github.com/libusb/libusb/tree/v1.0.29
+ADB: https://android.googlesource.com/platform/packages/modules/adb/
+Runtime .NET para el visor directo:
+https://github.com/dotnet/runtime
+https://github.com/dotnet/winforms

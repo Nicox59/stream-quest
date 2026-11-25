@@ -1,0 +1,15 @@
+bin/
+obj/
+tools/scrcpy/
+tools/scrcpy-stable/
+.tools/
+.tmp/
+.agents/
+.codex/
+*.apk
+*.msi
+*.keystore
+*.jks
+local.properties
+quest-web-cast/.gradle/
+quest-web-cast/app/build/

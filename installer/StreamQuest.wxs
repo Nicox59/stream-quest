@@ -1,0 +1,48 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Stream Quest" Manufacturer="Stream Quest" Version="$(var.Version)"
+           Language="3082" UpgradeCode="{23ACD846-F77D-48E6-823E-5ED8E1B5BAF3}" Scope="perUser">
+    <MajorUpgrade Schedule="afterInstallInitialize"
+                  DowngradeErrorMessage="Ya hay instalada una versión más reciente de Stream Quest." />
+    <Property Id="WINDOWSBUILDNUMBER">
+      <RegistrySearch Id="WindowsBuildFromRegistry" Root="HKLM" Bitness="always64"
+                      Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion"
+                      Name="CurrentBuildNumber" Type="raw" />
+    </Property>
+    <Launch Condition="Installed OR WINDOWSBUILDNUMBER &gt;= 19045"
+            Message="Stream Quest requiere Windows 10 22H2 o Windows 11 de 64 bits." />
+    <MediaTemplate EmbedCab="yes" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <StandardDirectory Id="PerUserProgramFilesFolder">
+      <Directory Id="INSTALLFOLDER" Name="Stream Quest" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="StreamQuestMenu" Name="Stream Quest">
+        <Component Id="StreamQuestShortcuts" Guid="{17309B04-83B6-40FF-804C-C2C8C16EFF62}">
+          <Shortcut Id="WebCastShortcut" Name="Quest Web Cast"
+                    Target="[#StreamQuestExe]" WorkingDirectory="INSTALLFOLDER" />
+          <Shortcut Id="LegacyShortcut" Name="Stream Quest - Visor directo"
+                    Target="[#StreamQuestExe]" Arguments="--direct-view" WorkingDirectory="INSTALLFOLDER" />
+          <Shortcut Id="UpdateShortcut" Name="Actualizar app del Quest"
+                    Target="[#UpdateWebCast]" WorkingDirectory="INSTALLFOLDER" />
+          <Shortcut Id="AutostartShortcut" Name="Activar inicio automático"
+                    Target="[#EnableAutostart]" WorkingDirectory="INSTALLFOLDER" />
+          <Shortcut Id="GuideShortcut" Name="Cómo conectar el Quest"
+                    Target="[#ConnectGuide]" WorkingDirectory="INSTALLFOLDER" />
+          <RemoveFolder Id="RemoveStreamQuestMenu" On="uninstall" />
+          <RemoveFile Id="RemoveInstalledAutostart" Directory="StartupFolder"
+                      Name="Stream Quest - Conector PC.lnk" On="uninstall" />
+          <RegistryValue Root="HKCU" Key="Software\Stream Quest\Installer"
+                         Name="Shortcuts" Type="integer" Value="1" KeyPath="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="StartupFolder" />
+
+    <Feature Id="StreamQuest" Title="Stream Quest">
+      <ComponentGroupRef Id="StreamQuestPayload" />
+      <ComponentRef Id="StreamQuestShortcuts" />
+    </Feature>
+  </Package>
+</Wix>
